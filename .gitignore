@@ -1,0 +1,4 @@
+__pycache__/
+*.ankiaddon
+.venv/
+.ruff_cache/

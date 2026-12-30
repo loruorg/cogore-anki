@@ -1,0 +1,25 @@
+[project]
+name = "cogore-anki"
+version = "1.0.0"
+description = "Anki add-on with the review cards of Cogore's courses in AI and systems engineering"
+requires-python = ">=3.10"
+license = "MIT"
+
+[project.urls]
+Homepage = "https://cogore.com/guides/anki-decks"
+Repository = "https://github.com/loruorg/cogore-anki"
+
+[dependency-groups]
+dev = ["aqt[qt6]>=24.6", "pytest>=8", "ruff>=0.14"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["test"]

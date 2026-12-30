@@ -1,0 +1,7 @@
+{
+  "package": "cogore",
+  "name": "Cogore: decks for AI and systems engineers",
+  "human_version": "1.0.0",
+  "homepage": "https://cogore.com/guides/anki-decks",
+  "min_point_version": 240600
+}
