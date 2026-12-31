@@ -17,6 +17,8 @@ package = false
 
 [tool.ruff]
 line-length = 100
+# Anki 24.06 has Python 3.9.
+target-version = "py39"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
