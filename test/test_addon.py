@@ -27,6 +27,7 @@ def mw(tmp_path_factory):
     addons.mkdir()
     (addons / "cogore").symlink_to(ADDON)
     from anki.lang import set_lang
+    from aqt.main import AnkiQt
     from aqt.profiles import ProfileManager
 
     manager = ProfileManager(base)
@@ -35,12 +36,15 @@ def mw(tmp_path_factory):
     manager.create("test")
     manager.db.commit()
     set_lang("en_US")
-    app = aqt._run(["anki", "-b", str(base), "-p", "test", "-l", "en_US"], exec=False)
-    wait(lambda: aqt.mw.col is not None and aqt.mw.state == "deckBrowser")
-    yield aqt.mw
-    # Anki's own exit deletes the web pages before the app. In another order, Qt crashes.
-    aqt.mw.unloadProfileAndExit()
-    app.exec()
+    with pytest.MonkeyPatch.context() as patch:
+        # An old Anki tells about a new version in a window that waits for a click.
+        patch.setattr(AnkiQt, "setup_auto_update", lambda *_: None)
+        app = aqt._run(["anki", "-b", str(base), "-p", "test", "-l", "en_US"], exec=False)
+        wait(lambda: aqt.mw.col is not None and aqt.mw.state == "deckBrowser")
+        yield aqt.mw
+        # Anki's own exit deletes the web pages before the app. In another order, Qt crashes.
+        aqt.mw.unloadProfileAndExit()
+        app.exec()
 
 
 def wait(done, seconds=60):
